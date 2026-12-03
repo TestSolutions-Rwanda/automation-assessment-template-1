@@ -1,5 +1,7 @@
 package hooks;
 
+import io.cucumber.java.Before;
+import io.cucumber.java.After;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -8,20 +10,23 @@ import java.time.Duration;
 
 public class Hooks {
 
-   public static WebDriver driver;
-  public static  WebDriverWait wait;
+    public static WebDriver driver;
+    public static WebDriverWait wait;
 
-    public void openBrowser(){
+    @Before
+    public void setUp() {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    public void closeBrowser(){
-        if(driver != null){
-
+    @After
+    public void tearDown() {
+        if (driver != null) {
             driver.quit();
             driver = null;
+            wait = null;
         }
     }
 }
