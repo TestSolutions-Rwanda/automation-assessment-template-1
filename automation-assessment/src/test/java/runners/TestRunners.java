@@ -8,8 +8,11 @@ import org.junit.runner.RunWith;
 @RunWith(Cucumber.class)
 @CucumberOptions(
       features = "src/test/resources",
-        glue = {"steps,hooks"},
-        plugin = "pretty",
+        glue = {"steps","hooks"},
+        plugin = {
+                "pretty",
+                "html:target/cucumber.html"
+        },
         monochrome = true
 )
 public class TestRunners {
